@@ -33,7 +33,7 @@ public partial class ResendClient
     /// <inheritdoc/>
     public Task<ResendResponse<Contact>> ContactRetrieveByEmailAsync( string email, CancellationToken cancellationToken = default )
     {
-        var path = $"/contacts/{email}";
+        var path = $"/contacts/{Uri.EscapeDataString( email )}";
         var req = new HttpRequestMessage( HttpMethod.Get, path );
 
         return Execute<Contact, Contact>( req, ( x ) => x, cancellationToken );
@@ -54,7 +54,7 @@ public partial class ResendClient
     /// <inheritdoc/>
     public Task<ResendResponse> ContactUpdateByEmailAsync( string email, ContactData data, CancellationToken cancellationToken = default )
     {
-        var path = $"/contacts/{email}";
+        var path = $"/contacts/{Uri.EscapeDataString( email )}";
         var req = new HttpRequestMessage( HttpMethod.Patch, path );
         req.Content = JsonContent.Create( data );
 
@@ -75,7 +75,7 @@ public partial class ResendClient
     /// <inheritdoc/>
     public Task<ResendResponse> ContactDeleteByEmailAsync( string email, CancellationToken cancellationToken = default )
     {
-        var path = $"/contacts/{email}";
+        var path = $"/contacts/{Uri.EscapeDataString( email )}";
         var req = new HttpRequestMessage( HttpMethod.Delete, path );
 
         return Execute( req, cancellationToken );
