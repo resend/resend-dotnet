@@ -360,6 +360,16 @@ public partial class ResendClientTests : IClassFixture<WebApplicationFactory<Pro
 
     /// <summary/>
     [Fact]
+    public async Task ContactRetrieveByEmailEncodesReservedCharacters()
+    {
+        var resp = await _resend.ContactRetrieveByEmailAsync( "a#b@example.com" );
+
+        Assert.Equal( "a#b@example.com", resp.Content.Email );
+    }
+
+
+    /// <summary/>
+    [Fact]
     public async Task ContactUpdate()
     {
         var req = new ContactData()
