@@ -44,6 +44,22 @@ public partial class ResendClientTests
 
     /// <summary />
     [Fact]
+    public async Task EventSend_Key()
+    {
+        var resp = await _resend.EventSendAsync( "order/123", new EventSendData()
+        {
+            Event = "order.created",
+            Email = "user@example.com",
+        } );
+
+        Assert.NotNull( resp );
+        Assert.True( resp.Success );
+        Assert.Equal( "order.created", resp.Content.Event );
+    }
+
+
+    /// <summary />
+    [Fact]
     public async Task InboxDraftCreate_Key()
     {
         var resp = await _resend.InboxDraftCreateAsync( IdempotencyKey.New(), Guid.NewGuid(), new InboxDraftCreateData()
