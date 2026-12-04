@@ -1590,6 +1590,17 @@ public interface IResend
     /// <see href="https://resend.com/docs/api-reference/events/send-event"/>
     Task<ResendResponse<EventSendResult>> EventSendAsync( EventSendData data, CancellationToken cancellationToken = default );
 
+    /// <summary>
+    /// Sends a named event using idempotency key, such that retries do not start
+    /// duplicate automation runs.
+    /// </summary>
+    /// <param name="idempotencyKey">Idempotency key.</param>
+    /// <param name="data">Event name, contact or email, and optional payload.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>Accepted event metadata (HTTP 202).</returns>
+    /// <see href="https://resend.com/docs/api-reference/events/send-event"/>
+    Task<ResendResponse<EventSendResult>> EventSendAsync( string idempotencyKey, EventSendData data, CancellationToken cancellationToken = default );
+
     #endregion
 
     #region Inboxes

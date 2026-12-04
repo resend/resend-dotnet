@@ -108,4 +108,15 @@ public partial class ResendClient
 
         return Execute<EventSendResult, EventSendResult>( req, ( x ) => x, cancellationToken );
     }
+
+
+    /// <inheritdoc />
+    public Task<ResendResponse<EventSendResult>> EventSendAsync( string idempotencyKey, EventSendData data, CancellationToken cancellationToken = default )
+    {
+        var req = new HttpRequestMessage( HttpMethod.Post, "/events/send" );
+        req.Content = JsonContent.Create( data );
+        req.Headers.Add( IdempotencyKey, idempotencyKey );
+
+        return Execute<EventSendResult, EventSendResult>( req, ( x ) => x, cancellationToken );
+    }
 }

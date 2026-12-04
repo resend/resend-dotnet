@@ -137,9 +137,14 @@ public class EventController : ControllerBase
     [HttpPost]
     [Route( "events/send" )]
     [ProducesResponseType( typeof( EventSendResult ), StatusCodes.Status202Accepted )]
-    public IActionResult EventSend( [FromBody] EventSendData request )
+    public IActionResult EventSend(
+        [FromHeader( Name = "Idempotency-Key" )] string? idempotencyKey,
+        [FromBody] EventSendData request )
     {
         _logger.LogDebug( "EventSend" );
+
+        if ( idempotencyKey != null )
+            _logger.LogDebug( "With {IdempotencyKey}", idempotencyKey );
 
         return StatusCode( StatusCodes.Status202Accepted, new EventSendResult()
         {
