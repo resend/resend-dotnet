@@ -1594,7 +1594,7 @@ public interface IResend
     /// Sends a named event using idempotency key, such that retries do not start
     /// duplicate automation runs.
     /// </summary>
-    /// <param name="idempotencyKey">Idempotency key.</param>
+    /// <param name="idempotencyKey">Idempotency key. Between 1 and 256 characters.</param>
     /// <param name="data">Event name, contact or email, and optional payload.</param>
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>Accepted event metadata (HTTP 202).</returns>
