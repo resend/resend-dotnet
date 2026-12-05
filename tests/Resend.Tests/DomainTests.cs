@@ -212,6 +212,31 @@ public class DomainTests
 
     /// <summary />
     [Fact]
+    public void Domain_deserializes_temporary_failure_status()
+    {
+        const string json = """
+            {
+              "id": "fd61172c-cafc-40f5-b049-b45947779a29",
+              "name": "resend.com",
+              "status": "temporary_failure",
+              "created_at": "2023-06-21 06:10:36.144+00",
+              "region": "us-east-1",
+              "capabilities": {
+                "sending": "enabled",
+                "receiving": "enabled"
+              },
+              "records": []
+            }
+            """;
+
+        var domain = JsonSerializer.Deserialize<Domain>( json );
+        Assert.NotNull( domain );
+        Assert.Equal( DomainStatus.TemporaryFailure, domain!.Status );
+    }
+
+
+    /// <summary />
+    [Fact]
     public void DomainUpdateData_serializes_tracking_subdomain()
     {
         var data = new DomainUpdateData()
