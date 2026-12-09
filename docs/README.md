@@ -136,10 +136,10 @@ List endpoints are cursor paginated: pass a `PaginatedQuery` with a `Limit`
 (1-100) and, for the next page, `After` set to the identifier of the last
 item of the previous page.
 
-From March 9, 2027 the API requires `limit` when listing API keys,
-audiences, broadcasts, domains, segments and the contacts of a segment.
-The overloads without a query (such as `DomainListAsync()`) are marked
-`[Obsolete]` and will fail from that date.
+From March 9, 2027, listing API keys, audiences, broadcasts, domains,
+segments or the contacts of a segment without `limit` returns only the
+first 100 items, instead of every item. Pass a `limit` and page with `After`,
+or use the `ListAll` methods below to fetch every item.
 
 ```csharp
 var page = await _resend.DomainListAsync( new PaginatedQuery() { Limit = 20 } );

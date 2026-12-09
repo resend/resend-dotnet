@@ -353,7 +353,6 @@ public partial class ResendClient : IResend
 
 
     /// <inheritdoc />
-    [Obsolete( ObsoleteMessages.DomainList )]
     public Task<ResendResponse<List<Domain>>> DomainListAsync( CancellationToken cancellationToken = default )
     {
         var path = $"/domains";
@@ -413,7 +412,6 @@ public partial class ResendClient : IResend
 
 
     /// <inheritdoc />
-    [Obsolete( ObsoleteMessages.ApiKeyList )]
     public Task<ResendResponse<List<ApiKey>>> ApiKeyListAsync( CancellationToken cancellationToken = default )
     {
         var path = $"/api-keys";
@@ -477,7 +475,6 @@ public partial class ResendClient : IResend
 
 
     /// <inheritdoc/>
-    [Obsolete( ObsoleteMessages.AudienceList )]
     public Task<ResendResponse<List<Audience>>> AudienceListAsync( CancellationToken cancellationToken = default )
     {
         var path = $"/audiences";
@@ -577,7 +574,6 @@ public partial class ResendClient : IResend
 
 
     /// <inheritdoc/>
-    [Obsolete( ObsoleteMessages.BroadcastList )]
     public Task<ResendResponse<List<Broadcast>>> BroadcastListAsync( CancellationToken cancellationToken = default )
     {
         var path = $"/broadcasts";

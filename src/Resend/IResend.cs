@@ -238,7 +238,10 @@ public interface IResend
     /// Domain.
     /// </returns>
     /// <see href="https://resend.com/docs/api-reference/domains/list-domains"/>
-    [Obsolete( ObsoleteMessages.DomainList )]
+    /// <remarks>
+    /// From March 9, 2027, without a limit this returns only the first 100 items.
+    /// Use <see cref="DomainListAllAsync" /> to fetch every item.
+    /// </remarks>
     Task<ResendResponse<List<Domain>>> DomainListAsync( CancellationToken cancellationToken = default );
 
     /// <summary>
@@ -499,7 +502,10 @@ public interface IResend
     /// </param>
     /// <returns>List of API keys</returns>
     /// <see href="https://resend.com/docs/api-reference/api-keys/list-api-keys"/>
-    [Obsolete( ObsoleteMessages.ApiKeyList )]
+    /// <remarks>
+    /// From March 9, 2027, without a limit this returns only the first 100 items.
+    /// Use <see cref="ApiKeyListAllAsync" /> to fetch every item.
+    /// </remarks>
     Task<ResendResponse<List<ApiKey>>> ApiKeyListAsync( CancellationToken cancellationToken = default );
 
     /// <summary>
@@ -686,7 +692,11 @@ public interface IResend
     /// A list of Audience.
     /// </returns>
     /// <see href="https://resend.com/docs/api-reference/audiences/list-audiences" />
-    [Obsolete( ObsoleteMessages.AudienceList )]
+    /// <remarks>
+    /// From March 9, 2027, without a limit this returns only the first 100 items.
+    /// Use <see cref="AudienceListAllAsync" /> to fetch every item.
+    /// </remarks>
+    [Obsolete( "Use Segments instead" )]
     Task<ResendResponse<List<Audience>>> AudienceListAsync( CancellationToken cancellationToken = default );
 
     /// <summary>
@@ -1013,7 +1023,10 @@ public interface IResend
     /// </summary>
     /// <param name="cancellationToken">Cancelation token.</param>
     /// <returns>List of broadcasts</returns>
-    [Obsolete( ObsoleteMessages.BroadcastList )]
+    /// <remarks>
+    /// From March 9, 2027, without a limit this returns only the first 100 items.
+    /// Use <see cref="BroadcastListAllAsync" /> to fetch every item.
+    /// </remarks>
     Task<ResendResponse<List<Broadcast>>> BroadcastListAsync( CancellationToken cancellationToken = default );
 
     /// <summary>
@@ -1123,9 +1136,9 @@ public interface IResend
     /// <param name="cancellationToken">Cancelation token.</param>
     /// <returns>List of segments.</returns>
     /// <remarks>
-    /// Calling without a <see cref="PaginatedQuery.Limit" /> is deprecated: from
-    /// March 9, 2027 the API requires it and returns an error without it. Pass
-    /// a limit (1-100), or use <see cref="SegmentListAllAsync" /> to fetch every item.
+    /// From March 9, 2027, without a <see cref="PaginatedQuery.Limit" /> this returns
+    /// only the first 100 items.
+    /// Use <see cref="SegmentListAllAsync" /> to fetch every item.
     /// </remarks>
     Task<ResendResponse<PaginatedResult<Segment>>> SegmentListAsync( PaginatedQuery? query = null, CancellationToken cancellationToken = default );
 
@@ -1184,9 +1197,9 @@ public interface IResend
     /// <returns>List of contacts.</returns>
     /// <see href="https://resend.com/docs/api-reference/segments/list-segment-contacts" />
     /// <remarks>
-    /// Calling without a <see cref="PaginatedQuery.Limit" /> is deprecated: from
-    /// March 9, 2027 the API requires it and returns an error without it. Pass
-    /// a limit (1-100), or use <see cref="SegmentListAllContactsAsync" /> to fetch every item.
+    /// From March 9, 2027, without a <see cref="PaginatedQuery.Limit" /> this returns
+    /// only the first 100 items.
+    /// Use <see cref="SegmentListAllContactsAsync" /> to fetch every item.
     /// </remarks>
     Task<ResendResponse<PaginatedResult<Contact>>> SegmentListContactsAsync( Guid segmentId, PaginatedQuery? query = null, CancellationToken cancellationToken = default );
 

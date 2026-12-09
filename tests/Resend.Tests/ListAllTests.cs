@@ -1,13 +1,11 @@
 using System.Net;
-using System.Reflection;
 using System.Text;
 
 namespace Resend.Tests;
 
 /// <summary>
-/// Tests over the list methods which will require a limit: the deprecation of
-/// the overloads without a query, the overloads with a query, and the
-/// <c>ListAll</c> auto-pagers.
+/// Tests over the paginated list methods: the overloads without a query, the
+/// overloads with a query, and the <c>ListAll</c> auto-pagers.
 /// </summary>
 public class ListAllTests
 {
@@ -30,52 +28,12 @@ public class ListAllTests
 
 
     /// <summary />
-    [Theory]
-    [InlineData( nameof( IResend.DomainListAsync ) )]
-    [InlineData( nameof( IResend.ApiKeyListAsync ) )]
-    [InlineData( "AudienceListAsync" )]
-    [InlineData( nameof( IResend.BroadcastListAsync ) )]
-    public void ListWithoutQuery_IsObsoleteWarning( string methodName )
-    {
-        foreach ( var type in new[] { typeof( IResend ), typeof( ResendClient ) } )
-        {
-            var noQuery = type.GetMethod( methodName, new[] { typeof( CancellationToken ) } );
-            Assert.NotNull( noQuery );
-
-            var attr = noQuery.GetCustomAttribute<ObsoleteAttribute>();
-            Assert.NotNull( attr );
-            Assert.False( attr.IsError );
-            Assert.Contains( "March 9, 2027", attr.Message );
-            Assert.Contains( "ListAllAsync", attr.Message );
-        }
-    }
-
-
-    /// <summary />
-    [Theory]
-    [InlineData( nameof( IResend.DomainListAsync ) )]
-    [InlineData( nameof( IResend.ApiKeyListAsync ) )]
-    [InlineData( nameof( IResend.BroadcastListAsync ) )]
-    public void ListWithQuery_IsNotObsolete( string methodName )
-    {
-        foreach ( var type in new[] { typeof( IResend ), typeof( ResendClient ) } )
-        {
-            var withQuery = type.GetMethod( methodName, new[] { typeof( PaginatedQuery ), typeof( CancellationToken ) } );
-            Assert.NotNull( withQuery );
-            Assert.Null( withQuery.GetCustomAttribute<ObsoleteAttribute>() );
-        }
-    }
-
-
-    /// <summary />
     [Fact]
     public async Task ListWithoutQuery_SendsNoLimit()
     {
         _handler.Enqueue( """{"object":"list","data":[]}""" );
 
-#pragma warning disable CS0618 // Deprecated no-limit overload, still supported
         var resp = await _resend.DomainListAsync();
-#pragma warning restore CS0618
 
         Assert.True( resp.Success );
         var req = Assert.Single( _handler.Requests );
