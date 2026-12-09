@@ -353,12 +353,22 @@ public partial class ResendClient : IResend
 
 
     /// <inheritdoc />
+    [Obsolete( ObsoleteMessages.DomainList )]
     public Task<ResendResponse<List<Domain>>> DomainListAsync( CancellationToken cancellationToken = default )
     {
         var path = $"/domains";
         var req = new HttpRequestMessage( HttpMethod.Get, path );
 
         return Execute<ListOf<Domain>, List<Domain>>( req, ( x ) => x.Data, cancellationToken );
+    }
+
+
+    /// <inheritdoc />
+    public Task<ResendResponse<PaginatedResult<Domain>>> DomainListAsync( PaginatedQuery query, CancellationToken cancellationToken = default )
+    {
+        var req = new HttpRequestMessage( HttpMethod.Get, PaginatedUrl( "/domains", query ) );
+
+        return Execute<PaginatedResult<Domain>, PaginatedResult<Domain>>( req, ( x ) => x, cancellationToken );
     }
 
 
@@ -403,12 +413,22 @@ public partial class ResendClient : IResend
 
 
     /// <inheritdoc />
+    [Obsolete( ObsoleteMessages.ApiKeyList )]
     public Task<ResendResponse<List<ApiKey>>> ApiKeyListAsync( CancellationToken cancellationToken = default )
     {
         var path = $"/api-keys";
         var req = new HttpRequestMessage( HttpMethod.Get, path );
 
         return Execute<ListOf<ApiKey>, List<ApiKey>>( req, ( x ) => x.Data, cancellationToken );
+    }
+
+
+    /// <inheritdoc />
+    public Task<ResendResponse<PaginatedResult<ApiKey>>> ApiKeyListAsync( PaginatedQuery query, CancellationToken cancellationToken = default )
+    {
+        var req = new HttpRequestMessage( HttpMethod.Get, PaginatedUrl( "/api-keys", query ) );
+
+        return Execute<PaginatedResult<ApiKey>, PaginatedResult<ApiKey>>( req, ( x ) => x, cancellationToken );
     }
 
 
@@ -457,12 +477,23 @@ public partial class ResendClient : IResend
 
 
     /// <inheritdoc/>
+    [Obsolete( ObsoleteMessages.AudienceList )]
     public Task<ResendResponse<List<Audience>>> AudienceListAsync( CancellationToken cancellationToken = default )
     {
         var path = $"/audiences";
         var req = new HttpRequestMessage( HttpMethod.Get, path );
 
         return Execute<ListOf<Audience>, List<Audience>>( req, ( x ) => x.Data, cancellationToken );
+    }
+
+
+    /// <inheritdoc/>
+    [Obsolete( "Use Segments instead" )]
+    public Task<ResendResponse<PaginatedResult<Audience>>> AudienceListAsync( PaginatedQuery query, CancellationToken cancellationToken = default )
+    {
+        var req = new HttpRequestMessage( HttpMethod.Get, PaginatedUrl( "/audiences", query ) );
+
+        return Execute<PaginatedResult<Audience>, PaginatedResult<Audience>>( req, ( x ) => x, cancellationToken );
     }
 
 
@@ -546,12 +577,22 @@ public partial class ResendClient : IResend
 
 
     /// <inheritdoc/>
+    [Obsolete( ObsoleteMessages.BroadcastList )]
     public Task<ResendResponse<List<Broadcast>>> BroadcastListAsync( CancellationToken cancellationToken = default )
     {
         var path = $"/broadcasts";
         var req = new HttpRequestMessage( HttpMethod.Get, path );
 
         return Execute<ListOf<Broadcast>, List<Broadcast>>( req, ( x ) => x.Data, cancellationToken );
+    }
+
+
+    /// <inheritdoc/>
+    public Task<ResendResponse<PaginatedResult<Broadcast>>> BroadcastListAsync( PaginatedQuery query, CancellationToken cancellationToken = default )
+    {
+        var req = new HttpRequestMessage( HttpMethod.Get, PaginatedUrl( "/broadcasts", query ) );
+
+        return Execute<PaginatedResult<Broadcast>, PaginatedResult<Broadcast>>( req, ( x ) => x, cancellationToken );
     }
 
 

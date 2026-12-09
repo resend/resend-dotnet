@@ -198,7 +198,9 @@ public partial class ResendClientTests : IClassFixture<WebApplicationFactory<Pro
     [Fact]
     public async Task DomainList()
     {
+#pragma warning disable CS0618 // Deprecated no-limit overload, still supported
         var resp = await _resend.DomainListAsync();
+#pragma warning restore CS0618
 
         Assert.NotNull( resp );
     }
@@ -275,7 +277,9 @@ public partial class ResendClientTests : IClassFixture<WebApplicationFactory<Pro
     [Fact]
     public async Task ApiKeyList()
     {
+#pragma warning disable CS0618 // Deprecated no-limit overload, still supported
         var resp = await _resend.ApiKeyListAsync();
+#pragma warning restore CS0618
 
         Assert.NotNull( resp );
     }
@@ -515,7 +519,9 @@ public partial class ResendClientTests : IClassFixture<WebApplicationFactory<Pro
     [Fact]
     public async Task BroadcastList()
     {
+#pragma warning disable CS0618 // Deprecated no-limit overload, still supported
         var resp = await _resend.BroadcastListAsync();
+#pragma warning restore CS0618
 
         Assert.NotNull( resp );
         Assert.NotNull( resp.Content );

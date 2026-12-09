@@ -127,3 +127,47 @@ If your application is expected to deliver a high volume of emails, it
 would be best to implement an asynchronous mechanism (e.g. queue) and
 react not only to the two error codes (when limits are exceeded) but also
 to check the value of the `.Limits` property (of the `ResendRateLimit` class).
+
+
+Listing and pagination
+--------------------------------------------------------------------------
+
+List endpoints are cursor paginated: pass a `PaginatedQuery` with a `Limit`
+(1-100) and, for the next page, `After` set to the identifier of the last
+item of the previous page.
+
+From March 9, 2027 the API requires `limit` when listing API keys,
+audiences, broadcasts, domains, segments and the contacts of a segment.
+The overloads without a query (such as `DomainListAsync()`) are marked
+`[Obsolete]` and will fail from that date.
+
+```csharp
+var page = await _resend.DomainListAsync( new PaginatedQuery() { Limit = 20 } );
+
+foreach ( var domain in page.Content.Data )
+    Console.WriteLine( domain.Name );
+
+if ( page.Content.HasMore == true )
+{
+    var next = await _resend.DomainListAsync( new PaginatedQuery()
+    {
+        Limit = 20,
+        After = page.Content.Data.Last().Id.ToString(),
+    } );
+}
+```
+
+To iterate over every item, use the `ListAll` methods, which request pages
+(of 100 items, by default) until there are no more. Since an iterator cannot
+return an unsuccessful `ResendResponse`, these throw a `ResendException` if
+a request fails, even when `ThrowExceptions` is off.
+
+```csharp
+await foreach ( var domain in _resend.DomainListAllAsync() )
+    Console.WriteLine( domain.Name );
+
+await foreach ( var contact in _resend.SegmentListAllContactsAsync( segmentId, limit: 50 ) )
+    Console.WriteLine( contact.Email );
+```
+
+See [pagination](https://resend.com/docs/api-reference/pagination).

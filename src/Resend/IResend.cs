@@ -238,7 +238,42 @@ public interface IResend
     /// Domain.
     /// </returns>
     /// <see href="https://resend.com/docs/api-reference/domains/list-domains"/>
+    [Obsolete( ObsoleteMessages.DomainList )]
     Task<ResendResponse<List<Domain>>> DomainListAsync( CancellationToken cancellationToken = default );
+
+    /// <summary>
+    /// Retrieve a page of domains for the authenticated user.
+    /// </summary>
+    /// <param name="query">
+    /// Pagination query. Set <see cref="PaginatedQuery.Limit" /> (1-100).
+    /// </param>
+    /// <param name="cancellationToken">
+    /// Cancellation token.
+    /// </param>
+    /// <returns>
+    /// Page of domains.
+    /// </returns>
+    /// <see href="https://resend.com/docs/api-reference/domains/list-domains"/>
+    Task<ResendResponse<PaginatedResult<Domain>>> DomainListAsync( PaginatedQuery query, CancellationToken cancellationToken = default );
+
+    /// <summary>
+    /// Iterates over every domain, requesting pages of <paramref name="limit" />
+    /// items until there are no more.
+    /// </summary>
+    /// <param name="limit">
+    /// Page size (1-100), defaults to 100.
+    /// </param>
+    /// <param name="cancellationToken">
+    /// Cancellation token.
+    /// </param>
+    /// <returns>
+    /// Every domain.
+    /// </returns>
+    /// <exception cref="ResendException">
+    /// Thrown if any page request fails, regardless of <see cref="ResendClientOptions.ThrowExceptions" />.
+    /// </exception>
+    /// <see href="https://resend.com/docs/api-reference/pagination"/>
+    IAsyncEnumerable<Domain> DomainListAllAsync( int? limit = null, CancellationToken cancellationToken = default );
 
     /// <summary>
     /// Create a (sender) domain.
@@ -464,7 +499,38 @@ public interface IResend
     /// </param>
     /// <returns>List of API keys</returns>
     /// <see href="https://resend.com/docs/api-reference/api-keys/list-api-keys"/>
+    [Obsolete( ObsoleteMessages.ApiKeyList )]
     Task<ResendResponse<List<ApiKey>>> ApiKeyListAsync( CancellationToken cancellationToken = default );
+
+    /// <summary>
+    /// Lists a page of API keys.
+    /// </summary>
+    /// <param name="query">
+    /// Pagination query. Set <see cref="PaginatedQuery.Limit" /> (1-100).
+    /// </param>
+    /// <param name="cancellationToken">
+    /// Cancellation token.
+    /// </param>
+    /// <returns>Page of API keys.</returns>
+    /// <see href="https://resend.com/docs/api-reference/api-keys/list-api-keys"/>
+    Task<ResendResponse<PaginatedResult<ApiKey>>> ApiKeyListAsync( PaginatedQuery query, CancellationToken cancellationToken = default );
+
+    /// <summary>
+    /// Iterates over every API key, requesting pages of <paramref name="limit" />
+    /// items until there are no more.
+    /// </summary>
+    /// <param name="limit">
+    /// Page size (1-100), defaults to 100.
+    /// </param>
+    /// <param name="cancellationToken">
+    /// Cancellation token.
+    /// </param>
+    /// <returns>Every API key.</returns>
+    /// <exception cref="ResendException">
+    /// Thrown if any page request fails, regardless of <see cref="ResendClientOptions.ThrowExceptions" />.
+    /// </exception>
+    /// <see href="https://resend.com/docs/api-reference/pagination"/>
+    IAsyncEnumerable<ApiKey> ApiKeyListAllAsync( int? limit = null, CancellationToken cancellationToken = default );
 
     /// <summary>
     /// Add a new API key to authenticate communications with Resend.
@@ -620,8 +686,44 @@ public interface IResend
     /// A list of Audience.
     /// </returns>
     /// <see href="https://resend.com/docs/api-reference/audiences/list-audiences" />
-    [Obsolete( "Use Segments instead" )]
+    [Obsolete( ObsoleteMessages.AudienceList )]
     Task<ResendResponse<List<Audience>>> AudienceListAsync( CancellationToken cancellationToken = default );
+
+    /// <summary>
+    /// Retrieve a page of audiences.
+    /// </summary>
+    /// <param name="query">
+    /// Pagination query. Set <see cref="PaginatedQuery.Limit" /> (1-100).
+    /// </param>
+    /// <param name="cancellationToken">
+    /// Cancellation token.
+    /// </param>
+    /// <returns>
+    /// Page of audiences.
+    /// </returns>
+    /// <see href="https://resend.com/docs/api-reference/audiences/list-audiences" />
+    [Obsolete( "Use Segments instead" )]
+    Task<ResendResponse<PaginatedResult<Audience>>> AudienceListAsync( PaginatedQuery query, CancellationToken cancellationToken = default );
+
+    /// <summary>
+    /// Iterates over every audience, requesting pages of <paramref name="limit" />
+    /// items until there are no more.
+    /// </summary>
+    /// <param name="limit">
+    /// Page size (1-100), defaults to 100.
+    /// </param>
+    /// <param name="cancellationToken">
+    /// Cancellation token.
+    /// </param>
+    /// <returns>
+    /// Every audience.
+    /// </returns>
+    /// <exception cref="ResendException">
+    /// Thrown if any page request fails, regardless of <see cref="ResendClientOptions.ThrowExceptions" />.
+    /// </exception>
+    /// <see href="https://resend.com/docs/api-reference/pagination"/>
+    [Obsolete( "Use Segments instead" )]
+    IAsyncEnumerable<Audience> AudienceListAllAsync( int? limit = null, CancellationToken cancellationToken = default );
 
     #endregion
 
@@ -911,7 +1013,30 @@ public interface IResend
     /// </summary>
     /// <param name="cancellationToken">Cancelation token.</param>
     /// <returns>List of broadcasts</returns>
+    [Obsolete( ObsoleteMessages.BroadcastList )]
     Task<ResendResponse<List<Broadcast>>> BroadcastListAsync( CancellationToken cancellationToken = default );
+
+    /// <summary>
+    /// Lists a page of broadcasts.
+    /// </summary>
+    /// <param name="query">Pagination query. Set <see cref="PaginatedQuery.Limit" /> (1-100).</param>
+    /// <param name="cancellationToken">Cancelation token.</param>
+    /// <returns>Page of broadcasts.</returns>
+    /// <see href="https://resend.com/docs/api-reference/broadcasts/list-broadcasts"/>
+    Task<ResendResponse<PaginatedResult<Broadcast>>> BroadcastListAsync( PaginatedQuery query, CancellationToken cancellationToken = default );
+
+    /// <summary>
+    /// Iterates over every broadcast, requesting pages of <paramref name="limit" />
+    /// items until there are no more.
+    /// </summary>
+    /// <param name="limit">Page size (1-100), defaults to 100.</param>
+    /// <param name="cancellationToken">Cancelation token.</param>
+    /// <returns>Every broadcast.</returns>
+    /// <exception cref="ResendException">
+    /// Thrown if any page request fails, regardless of <see cref="ResendClientOptions.ThrowExceptions" />.
+    /// </exception>
+    /// <see href="https://resend.com/docs/api-reference/pagination"/>
+    IAsyncEnumerable<Broadcast> BroadcastListAllAsync( int? limit = null, CancellationToken cancellationToken = default );
 
     /// <summary>
     /// Lists a broadcast's recipients for a given event type.
@@ -997,7 +1122,25 @@ public interface IResend
     /// <param name="query">Paginated query.</param>
     /// <param name="cancellationToken">Cancelation token.</param>
     /// <returns>List of segments.</returns>
+    /// <remarks>
+    /// Calling without a <see cref="PaginatedQuery.Limit" /> is deprecated: from
+    /// March 9, 2027 the API requires it and returns an error without it. Pass
+    /// a limit (1-100), or use <see cref="SegmentListAllAsync" /> to fetch every item.
+    /// </remarks>
     Task<ResendResponse<PaginatedResult<Segment>>> SegmentListAsync( PaginatedQuery? query = null, CancellationToken cancellationToken = default );
+
+    /// <summary>
+    /// Iterates over every segment, requesting pages of <paramref name="limit" />
+    /// items until there are no more.
+    /// </summary>
+    /// <param name="limit">Page size (1-100), defaults to 100.</param>
+    /// <param name="cancellationToken">Cancelation token.</param>
+    /// <returns>Every segment.</returns>
+    /// <exception cref="ResendException">
+    /// Thrown if any page request fails, regardless of <see cref="ResendClientOptions.ThrowExceptions" />.
+    /// </exception>
+    /// <see href="https://resend.com/docs/api-reference/pagination"/>
+    IAsyncEnumerable<Segment> SegmentListAllAsync( int? limit = null, CancellationToken cancellationToken = default );
 
     /// <summary>
     /// Create a segment.
@@ -1040,7 +1183,26 @@ public interface IResend
     /// <param name="cancellationToken">Cancelation token.</param>
     /// <returns>List of contacts.</returns>
     /// <see href="https://resend.com/docs/api-reference/segments/list-segment-contacts" />
+    /// <remarks>
+    /// Calling without a <see cref="PaginatedQuery.Limit" /> is deprecated: from
+    /// March 9, 2027 the API requires it and returns an error without it. Pass
+    /// a limit (1-100), or use <see cref="SegmentListAllContactsAsync" /> to fetch every item.
+    /// </remarks>
     Task<ResendResponse<PaginatedResult<Contact>>> SegmentListContactsAsync( Guid segmentId, PaginatedQuery? query = null, CancellationToken cancellationToken = default );
+
+    /// <summary>
+    /// Iterates over every contact in a segment, requesting pages of
+    /// <paramref name="limit" /> items until there are no more.
+    /// </summary>
+    /// <param name="segmentId">Segment identifier.</param>
+    /// <param name="limit">Page size (1-100), defaults to 100.</param>
+    /// <param name="cancellationToken">Cancelation token.</param>
+    /// <returns>Every contact in the segment.</returns>
+    /// <exception cref="ResendException">
+    /// Thrown if any page request fails, regardless of <see cref="ResendClientOptions.ThrowExceptions" />.
+    /// </exception>
+    /// <see href="https://resend.com/docs/api-reference/pagination"/>
+    IAsyncEnumerable<Contact> SegmentListAllContactsAsync( Guid segmentId, int? limit = null, CancellationToken cancellationToken = default );
 
     #endregion
 
