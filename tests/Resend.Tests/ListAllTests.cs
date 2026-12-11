@@ -118,6 +118,65 @@ public class ListAllTests
 
     /// <summary />
     [Fact]
+    public async Task AudienceListAll_WalksPages()
+    {
+        var ids = new[] { Guid.NewGuid(), Guid.NewGuid() };
+        _handler.Enqueue( Page( true, ids[ 0 ] ) );
+        _handler.Enqueue( Page( false, ids[ 1 ] ) );
+
+        var seen = new List<Guid>();
+
+#pragma warning disable CS0618
+        await foreach ( var audience in _resend.AudienceListAllAsync( 1 ) )
+            seen.Add( audience.Id );
+#pragma warning restore CS0618
+
+        Assert.Equal( ids, seen );
+        Assert.Equal( "/audiences?limit=1", _handler.Requests[ 0 ].RequestUri!.PathAndQuery );
+        Assert.Equal( $"/audiences?limit=1&after={ids[ 0 ]}", _handler.Requests[ 1 ].RequestUri!.PathAndQuery );
+    }
+
+
+    /// <summary />
+    [Fact]
+    public async Task BroadcastListAll_WalksPages()
+    {
+        var ids = new[] { Guid.NewGuid(), Guid.NewGuid() };
+        _handler.Enqueue( Page( true, ids[ 0 ] ) );
+        _handler.Enqueue( Page( false, ids[ 1 ] ) );
+
+        var seen = new List<Guid>();
+
+        await foreach ( var broadcast in _resend.BroadcastListAllAsync( 1 ) )
+            seen.Add( broadcast.Id );
+
+        Assert.Equal( ids, seen );
+        Assert.Equal( "/broadcasts?limit=1", _handler.Requests[ 0 ].RequestUri!.PathAndQuery );
+        Assert.Equal( $"/broadcasts?limit=1&after={ids[ 0 ]}", _handler.Requests[ 1 ].RequestUri!.PathAndQuery );
+    }
+
+
+    /// <summary />
+    [Fact]
+    public async Task SegmentListAll_WalksPages()
+    {
+        var ids = new[] { Guid.NewGuid(), Guid.NewGuid() };
+        _handler.Enqueue( Page( true, ids[ 0 ] ) );
+        _handler.Enqueue( Page( false, ids[ 1 ] ) );
+
+        var seen = new List<Guid>();
+
+        await foreach ( var segment in _resend.SegmentListAllAsync( 1 ) )
+            seen.Add( segment.Id );
+
+        Assert.Equal( ids, seen );
+        Assert.Equal( "/segments?limit=1", _handler.Requests[ 0 ].RequestUri!.PathAndQuery );
+        Assert.Equal( $"/segments?limit=1&after={ids[ 0 ]}", _handler.Requests[ 1 ].RequestUri!.PathAndQuery );
+    }
+
+
+    /// <summary />
+    [Fact]
     public async Task SegmentListAll_OnError_ThrowsEvenWhenClientDoesNot()
     {
         _handler.Enqueue( """{"statusCode":422,"name":"validation_error","message":"Invalid limit"}""", HttpStatusCode.UnprocessableEntity );
