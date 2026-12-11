@@ -138,36 +138,27 @@ item of the previous page.
 
 From March 9, 2027, listing API keys, audiences, broadcasts, domains,
 segments or the contacts of a segment without `limit` returns only the
-first 100 items, instead of every item. Pass a `limit` and page with `After`,
-or use the `ListAll` methods below to fetch every item.
+first 100 items, instead of every item. Pass a `Limit` and page with `After`:
 
 ```csharp
-var page = await _resend.DomainListAsync( new PaginatedQuery() { Limit = 20 } );
+var query = new PaginatedQuery() { Limit = 100 };
 
-foreach ( var domain in page.Content.Data )
-    Console.WriteLine( domain.Name );
-
-if ( page.Content.HasMore == true )
+while ( true )
 {
-    var next = await _resend.DomainListAsync( new PaginatedQuery()
+    var page = await _resend.DomainListAsync( query );
+
+    foreach ( var domain in page.Content.Data )
+        Console.WriteLine( domain.Name );
+
+    if ( page.Content.HasMore == false || page.Content.Data.Count == 0 )
+        break;
+
+    query = new PaginatedQuery()
     {
-        Limit = 20,
+        Limit = 100,
         After = page.Content.Data.Last().Id.ToString(),
-    } );
+    };
 }
-```
-
-To iterate over every item, use the `ListAll` methods, which request pages
-(of 100 items, by default) until there are no more. Since an iterator cannot
-return an unsuccessful `ResendResponse`, these throw a `ResendException` if
-a request fails, even when `ThrowExceptions` is off.
-
-```csharp
-await foreach ( var domain in _resend.DomainListAllAsync() )
-    Console.WriteLine( domain.Name );
-
-await foreach ( var contact in _resend.SegmentListAllContactsAsync( segmentId, limit: 50 ) )
-    Console.WriteLine( contact.Email );
 ```
 
 See [pagination](https://resend.com/docs/api-reference/pagination).
