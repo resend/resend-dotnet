@@ -238,7 +238,27 @@ public interface IResend
     /// Domain.
     /// </returns>
     /// <see href="https://resend.com/docs/api-reference/domains/list-domains"/>
+    /// <remarks>
+    /// From March 9, 2027, without a limit this returns only the first 100 items.
+    /// Use the overload that takes a <see cref="PaginatedQuery" /> and page with
+    /// <see cref="PaginatedQuery.After" />.
+    /// </remarks>
     Task<ResendResponse<List<Domain>>> DomainListAsync( CancellationToken cancellationToken = default );
+
+    /// <summary>
+    /// Retrieve a page of domains for the authenticated user.
+    /// </summary>
+    /// <param name="query">
+    /// Pagination query. Set <see cref="PaginatedQuery.Limit" /> (1-100).
+    /// </param>
+    /// <param name="cancellationToken">
+    /// Cancellation token.
+    /// </param>
+    /// <returns>
+    /// Page of domains.
+    /// </returns>
+    /// <see href="https://resend.com/docs/api-reference/domains/list-domains"/>
+    Task<ResendResponse<PaginatedResult<Domain>>> DomainListAsync( PaginatedQuery query, CancellationToken cancellationToken = default );
 
     /// <summary>
     /// Create a (sender) domain.
@@ -464,7 +484,25 @@ public interface IResend
     /// </param>
     /// <returns>List of API keys</returns>
     /// <see href="https://resend.com/docs/api-reference/api-keys/list-api-keys"/>
+    /// <remarks>
+    /// From March 9, 2027, without a limit this returns only the first 100 items.
+    /// Use the overload that takes a <see cref="PaginatedQuery" /> and page with
+    /// <see cref="PaginatedQuery.After" />.
+    /// </remarks>
     Task<ResendResponse<List<ApiKey>>> ApiKeyListAsync( CancellationToken cancellationToken = default );
+
+    /// <summary>
+    /// Lists a page of API keys.
+    /// </summary>
+    /// <param name="query">
+    /// Pagination query. Set <see cref="PaginatedQuery.Limit" /> (1-100).
+    /// </param>
+    /// <param name="cancellationToken">
+    /// Cancellation token.
+    /// </param>
+    /// <returns>Page of API keys.</returns>
+    /// <see href="https://resend.com/docs/api-reference/api-keys/list-api-keys"/>
+    Task<ResendResponse<PaginatedResult<ApiKey>>> ApiKeyListAsync( PaginatedQuery query, CancellationToken cancellationToken = default );
 
     /// <summary>
     /// Add a new API key to authenticate communications with Resend.
@@ -620,8 +658,48 @@ public interface IResend
     /// A list of Audience.
     /// </returns>
     /// <see href="https://resend.com/docs/api-reference/audiences/list-audiences" />
+    /// <remarks>
+    /// From March 9, 2027, without a limit this returns only the first 100 items.
+    /// Use the overload that takes a <see cref="PaginatedQuery" /> and page with
+    /// <see cref="PaginatedQuery.After" />.
+    /// </remarks>
     [Obsolete( "Use Segments instead" )]
     Task<ResendResponse<List<Audience>>> AudienceListAsync( CancellationToken cancellationToken = default );
+
+    /// <summary>
+    /// Retrieve a page of audiences.
+    /// </summary>
+    /// <param name="query">
+    /// Pagination query. Set <see cref="PaginatedQuery.Limit" /> (1-100).
+    /// </param>
+    /// <param name="cancellationToken">
+    /// Cancellation token.
+    /// </param>
+    /// <returns>
+    /// Page of audiences.
+    /// </returns>
+    /// <see href="https://resend.com/docs/api-reference/audiences/list-audiences" />
+    [Obsolete( "Use Segments instead" )]
+    Task<ResendResponse<PaginatedResult<Audience>>> AudienceListAsync( PaginatedQuery query, CancellationToken cancellationToken = default );
+
+    /// <summary>
+    /// Iterates over every audience, requesting pages of <paramref name="limit" />
+    /// items until there are no more.
+    /// </summary>
+    /// <param name="limit">
+    /// Page size (1-100), defaults to 100.
+    /// </param>
+    /// <param name="cancellationToken">
+    /// Cancellation token.
+    /// </param>
+    /// <returns>
+    /// Every audience.
+    /// </returns>
+    /// <exception cref="ResendException">
+    /// Thrown if any page request fails, regardless of <see cref="ResendClientOptions.ThrowExceptions" />.
+    /// </exception>
+    /// <see href="https://resend.com/docs/api-reference/pagination"/>
+    [Obsolete( "Use Segments instead" )]
 
     #endregion
 
@@ -911,7 +989,21 @@ public interface IResend
     /// </summary>
     /// <param name="cancellationToken">Cancelation token.</param>
     /// <returns>List of broadcasts</returns>
+    /// <remarks>
+    /// From March 9, 2027, without a limit this returns only the first 100 items.
+    /// Use the overload that takes a <see cref="PaginatedQuery" /> and page with
+    /// <see cref="PaginatedQuery.After" />.
+    /// </remarks>
     Task<ResendResponse<List<Broadcast>>> BroadcastListAsync( CancellationToken cancellationToken = default );
+
+    /// <summary>
+    /// Lists a page of broadcasts.
+    /// </summary>
+    /// <param name="query">Pagination query. Set <see cref="PaginatedQuery.Limit" /> (1-100).</param>
+    /// <param name="cancellationToken">Cancelation token.</param>
+    /// <returns>Page of broadcasts.</returns>
+    /// <see href="https://resend.com/docs/api-reference/broadcasts/list-broadcasts"/>
+    Task<ResendResponse<PaginatedResult<Broadcast>>> BroadcastListAsync( PaginatedQuery query, CancellationToken cancellationToken = default );
 
     /// <summary>
     /// Lists a broadcast's recipients for a given event type.
@@ -997,6 +1089,11 @@ public interface IResend
     /// <param name="query">Paginated query.</param>
     /// <param name="cancellationToken">Cancelation token.</param>
     /// <returns>List of segments.</returns>
+    /// <remarks>
+    /// From March 9, 2027, without a <see cref="PaginatedQuery.Limit" /> this returns
+    /// only the first 100 items.
+    /// Set <see cref="PaginatedQuery.Limit" /> and page with <see cref="PaginatedQuery.After" />.
+    /// </remarks>
     Task<ResendResponse<PaginatedResult<Segment>>> SegmentListAsync( PaginatedQuery? query = null, CancellationToken cancellationToken = default );
 
     /// <summary>
@@ -1040,6 +1137,11 @@ public interface IResend
     /// <param name="cancellationToken">Cancelation token.</param>
     /// <returns>List of contacts.</returns>
     /// <see href="https://resend.com/docs/api-reference/segments/list-segment-contacts" />
+    /// <remarks>
+    /// From March 9, 2027, without a <see cref="PaginatedQuery.Limit" /> this returns
+    /// only the first 100 items.
+    /// Set <see cref="PaginatedQuery.Limit" /> and page with <see cref="PaginatedQuery.After" />.
+    /// </remarks>
     Task<ResendResponse<PaginatedResult<Contact>>> SegmentListContactsAsync( Guid segmentId, PaginatedQuery? query = null, CancellationToken cancellationToken = default );
 
     #endregion

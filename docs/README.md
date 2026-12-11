@@ -127,3 +127,38 @@ If your application is expected to deliver a high volume of emails, it
 would be best to implement an asynchronous mechanism (e.g. queue) and
 react not only to the two error codes (when limits are exceeded) but also
 to check the value of the `.Limits` property (of the `ResendRateLimit` class).
+
+
+Listing and pagination
+--------------------------------------------------------------------------
+
+List endpoints are cursor paginated: pass a `PaginatedQuery` with a `Limit`
+(1-100) and, for the next page, `After` set to the identifier of the last
+item of the previous page.
+
+From March 9, 2027, listing API keys, audiences, broadcasts, domains,
+segments or the contacts of a segment without `limit` returns only the
+first 100 items, instead of every item. Pass a `Limit` and page with `After`:
+
+```csharp
+var query = new PaginatedQuery() { Limit = 100 };
+
+while ( true )
+{
+    var page = await _resend.DomainListAsync( query );
+
+    foreach ( var domain in page.Content.Data )
+        Console.WriteLine( domain.Name );
+
+    if ( page.Content.HasMore == false || page.Content.Data.Count == 0 )
+        break;
+
+    query = new PaginatedQuery()
+    {
+        Limit = 100,
+        After = page.Content.Data.Last().Id.ToString(),
+    };
+}
+```
+
+See [pagination](https://resend.com/docs/api-reference/pagination).
