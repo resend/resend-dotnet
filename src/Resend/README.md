@@ -15,7 +15,7 @@ The `ResendClient` supports the following objects (and methods):
 
 * Email (Send, Batch, Retrieve, Reschedule, Cancel, Attachment List, Attachment Retrieve)
 * Receiving (List, Retrieve, Attachment List, Attachment Retrieve)
-* Domain (List, Add, Retrieve, Update, Verify, Delete)
+* Domain (List, Add, Retrieve, Update, Verify, Delete, Connect Link Retrieve)
 * API key (List, Create, Delete)
 * Broadcast (List, Add, Retrieve, Update, Send, Schedule, Duplicate, Delete)
 * Audience (List, Add, Retrieve, Delete)

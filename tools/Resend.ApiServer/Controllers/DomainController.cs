@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using Resend.Payloads;
+using System.Net;
 
 namespace Resend.ApiServer.Controllers;
 
@@ -246,6 +247,40 @@ public class DomainController : ControllerBase
         _logger.LogDebug( "DomainForgeEnable" );
 
         return ForgeDomain( id, request.CustomReturnPath ?? "picked" );
+    }
+
+
+    /// <summary />
+    [HttpGet]
+    [Route( "domains/{id}/connect-link" )]
+    public ActionResult<DomainConnectLinkResult> DomainConnectLinkRetrieve( [FromRoute] Guid id )
+    {
+        _logger.LogDebug( "DomainConnectLinkRetrieve" );
+
+        if ( id == Guid.Empty )
+        {
+            return NotFound( new ErrorResponse()
+            {
+                StatusCode = (int) HttpStatusCode.NotFound,
+                ErrorType = ErrorType.NotFound,
+                Message = "Domain not found",
+            } );
+        }
+
+        return new DomainConnectLinkResult()
+        {
+            Object = "connect_link",
+            Supported = true,
+            DnsProvider = "cloudflare",
+            Links = new List<DomainConnectLink>()
+            {
+                new DomainConnectLink()
+                {
+                    Purpose = DomainConnectLinkPurpose.Mail,
+                    Url = "https://dash.cloudflare.com/domainconnect/v2/domainTemplates/providers/resend.com/services/mail-send-and-receive-hybrid/apply?domain=example.com",
+                },
+            },
+        };
     }
 
 

@@ -452,6 +452,27 @@ public interface IResend
     /// <see href="https://resend.com/docs/api-reference/domains/enable-forge"/>
     Task<ResendResponse<Domain>> DomainForgeEnableAsync( Guid domainId, string? customReturnPath = null, CancellationToken cancellationToken = default );
 
+    /// <summary>
+    /// Retrieves the Domain Connect links for a domain.
+    /// </summary>
+    /// <param name="domainId">
+    /// Domain identifier.
+    /// </param>
+    /// <param name="cancellationToken">
+    /// Cancellation token.
+    /// </param>
+    /// <returns>
+    /// Domain Connect links.
+    /// </returns>
+    /// <remarks>
+    /// Each link opens the domain's DNS provider, where the domain owner signs in
+    /// and approves the records Resend needs. When Domain Connect cannot set up the
+    /// domain at its DNS provider, <see cref="DomainConnectLinkResult.Supported"/>
+    /// is <c>false</c> and there are no links.
+    /// </remarks>
+    /// <see href="https://resend.com/docs/api-reference/domains/get-domain-connect-link"/>
+    Task<ResendResponse<DomainConnectLinkResult>> DomainConnectLinkRetrieveAsync( Guid domainId, CancellationToken cancellationToken = default );
+
     #endregion
 
     #region Api Keys
