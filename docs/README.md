@@ -138,7 +138,7 @@ item of the previous page.
 
 From March 9, 2027, listing API keys, audiences, broadcasts, domains,
 segments or the contacts of a segment without `limit` returns only the
-first 100 items, instead of every item. Pass a `Limit` and page with `After`:
+first 20 items, instead of every item. Pass a `Limit` and page with `After`:
 
 ```csharp
 var query = new PaginatedQuery() { Limit = 100 };

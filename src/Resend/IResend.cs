@@ -239,7 +239,7 @@ public interface IResend
     /// </returns>
     /// <see href="https://resend.com/docs/api-reference/domains/list-domains"/>
     /// <remarks>
-    /// From March 9, 2027, without a limit this returns only the first 100 items.
+    /// From March 9, 2027, without a limit this returns only the first 20 items.
     /// Use the overload that takes a <see cref="PaginatedQuery" /> and page with
     /// <see cref="PaginatedQuery.After" />.
     /// </remarks>
@@ -485,7 +485,7 @@ public interface IResend
     /// <returns>List of API keys</returns>
     /// <see href="https://resend.com/docs/api-reference/api-keys/list-api-keys"/>
     /// <remarks>
-    /// From March 9, 2027, without a limit this returns only the first 100 items.
+    /// From March 9, 2027, without a limit this returns only the first 20 items.
     /// Use the overload that takes a <see cref="PaginatedQuery" /> and page with
     /// <see cref="PaginatedQuery.After" />.
     /// </remarks>
@@ -659,7 +659,7 @@ public interface IResend
     /// </returns>
     /// <see href="https://resend.com/docs/api-reference/audiences/list-audiences" />
     /// <remarks>
-    /// From March 9, 2027, without a limit this returns only the first 100 items.
+    /// From March 9, 2027, without a limit this returns only the first 20 items.
     /// Use the overload that takes a <see cref="PaginatedQuery" /> and page with
     /// <see cref="PaginatedQuery.After" />.
     /// </remarks>
@@ -990,7 +990,7 @@ public interface IResend
     /// <param name="cancellationToken">Cancelation token.</param>
     /// <returns>List of broadcasts</returns>
     /// <remarks>
-    /// From March 9, 2027, without a limit this returns only the first 100 items.
+    /// From March 9, 2027, without a limit this returns only the first 20 items.
     /// Use the overload that takes a <see cref="PaginatedQuery" /> and page with
     /// <see cref="PaginatedQuery.After" />.
     /// </remarks>
@@ -1091,7 +1091,7 @@ public interface IResend
     /// <returns>List of segments.</returns>
     /// <remarks>
     /// From March 9, 2027, without a <see cref="PaginatedQuery.Limit" /> this returns
-    /// only the first 100 items.
+    /// only the first 20 items.
     /// Set <see cref="PaginatedQuery.Limit" /> and page with <see cref="PaginatedQuery.After" />.
     /// </remarks>
     Task<ResendResponse<PaginatedResult<Segment>>> SegmentListAsync( PaginatedQuery? query = null, CancellationToken cancellationToken = default );
@@ -1139,7 +1139,7 @@ public interface IResend
     /// <see href="https://resend.com/docs/api-reference/segments/list-segment-contacts" />
     /// <remarks>
     /// From March 9, 2027, without a <see cref="PaginatedQuery.Limit" /> this returns
-    /// only the first 100 items.
+    /// only the first 20 items.
     /// Set <see cref="PaginatedQuery.Limit" /> and page with <see cref="PaginatedQuery.After" />.
     /// </remarks>
     Task<ResendResponse<PaginatedResult<Contact>>> SegmentListContactsAsync( Guid segmentId, PaginatedQuery? query = null, CancellationToken cancellationToken = default );
