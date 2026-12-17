@@ -1336,6 +1336,41 @@ public interface IResend
 
     #endregion
 
+    #region Security checks
+
+    /// <summary>
+    /// Lists every security check, with the result of its latest run.
+    /// </summary>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>List of security checks.</returns>
+    /// <remarks>Requires a full access API key.</remarks>
+    /// <see href="https://resend.com/docs/api-reference/security-checks/list-security-checks"/>
+    Task<ResendResponse<List<SecurityCheck>>> SecurityCheckListAsync( CancellationToken cancellationToken = default );
+
+    /// <summary>
+    /// Retrieves one security check, with the result of its latest run.
+    /// </summary>
+    /// <param name="securityCheckId">Security check identifier. See <see cref="SecurityCheckId"/>.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>Security check.</returns>
+    /// <remarks>Requires a full access API key.</remarks>
+    /// <see href="https://resend.com/docs/api-reference/security-checks/retrieve-security-check"/>
+    Task<ResendResponse<SecurityCheck>> SecurityCheckRetrieveAsync( string securityCheckId, CancellationToken cancellationToken = default );
+
+    /// <summary>
+    /// Requests a new run of every security check.
+    /// </summary>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>Recheck acknowledgement.</returns>
+    /// <remarks>
+    /// Requires a full access API key. Returns a 429 when a recheck was requested or
+    /// finished in the last 15 seconds.
+    /// </remarks>
+    /// <see href="https://resend.com/docs/api-reference/security-checks/run-security-checks"/>
+    Task<ResendResponse<SecurityCheckRecheckResult>> SecurityCheckRecheckAsync( CancellationToken cancellationToken = default );
+
+    #endregion
+
     #region Suppressions
 
     /// <summary>
