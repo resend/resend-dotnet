@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Resend.Payloads;
+using System.Net;
 
 namespace Resend.ApiServer.Controllers;
 
@@ -48,9 +49,19 @@ public class SecurityCheckController : ControllerBase
     /// <summary />
     [HttpGet]
     [Route( "security-checks/{id}" )]
-    public SecurityCheck SecurityCheckRetrieve( [FromRoute] string id )
+    public ActionResult<SecurityCheck> SecurityCheckRetrieve( [FromRoute] string id )
     {
         _logger.LogDebug( "SecurityCheckRetrieve" );
+
+        if ( typeof( SecurityCheckId ).GetFields().All( f => (string?) f.GetValue( null ) != id ) )
+        {
+            return NotFound( new ErrorResponse()
+            {
+                StatusCode = (int) HttpStatusCode.NotFound,
+                ErrorType = ErrorType.NotFound,
+                Message = "Security check not found",
+            } );
+        }
 
         return Check( id );
     }
@@ -59,11 +70,11 @@ public class SecurityCheckController : ControllerBase
     /// <summary />
     [HttpPost]
     [Route( "security-checks/recheck" )]
-    public SecurityCheckRecheckResult SecurityCheckRecheck()
+    public ActionResult<SecurityCheckRecheckResult> SecurityCheckRecheck()
     {
         _logger.LogDebug( "SecurityCheckRecheck" );
 
-        return new SecurityCheckRecheckResult() { Object = "security_check_recheck" };
+        return Accepted( new SecurityCheckRecheckResult() { Object = "security_check_recheck" } );
     }
 
 

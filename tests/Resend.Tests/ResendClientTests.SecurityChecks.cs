@@ -1,3 +1,5 @@
+using System.Net;
+
 namespace Resend.Tests;
 
 /// <summary />
@@ -44,7 +46,18 @@ public partial class ResendClientTests
     [Fact]
     public async Task SecurityCheckRetrieveEmptyId()
     {
-        await Assert.ThrowsAsync<ArgumentException>( () => _resend.SecurityCheckRetrieveAsync( "" ) );
+        await Assert.ThrowsAsync<ArgumentException>( () => _resend.SecurityCheckRetrieveAsync( " " ) );
+    }
+
+
+    /// <summary />
+    [Fact]
+    public async Task SecurityCheckRetrieveNotFound()
+    {
+        var ex = await Assert.ThrowsAsync<ResendException>( () => _resend.SecurityCheckRetrieveAsync( "nope" ) );
+
+        Assert.Equal( HttpStatusCode.NotFound, ex.StatusCode );
+        Assert.Equal( ErrorType.NotFound, ex.ErrorType );
     }
 
 

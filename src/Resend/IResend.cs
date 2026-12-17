@@ -1354,6 +1354,9 @@ public interface IResend
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>Security check.</returns>
     /// <remarks>Requires a full access API key.</remarks>
+    /// <exception cref="ArgumentException">
+    /// Thrown when <paramref name="securityCheckId"/> is null, empty or whitespace.
+    /// </exception>
     /// <see href="https://resend.com/docs/api-reference/security-checks/retrieve-security-check"/>
     Task<ResendResponse<SecurityCheck>> SecurityCheckRetrieveAsync( string securityCheckId, CancellationToken cancellationToken = default );
 

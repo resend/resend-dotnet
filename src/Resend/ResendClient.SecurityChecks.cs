@@ -16,8 +16,7 @@ public partial class ResendClient
     /// <inheritdoc />
     public Task<ResendResponse<SecurityCheck>> SecurityCheckRetrieveAsync( string securityCheckId, CancellationToken cancellationToken = default )
     {
-        if ( string.IsNullOrEmpty( securityCheckId ) )
-            throw new ArgumentException( "Security check identifier is required", nameof( securityCheckId ) );
+        ArgumentException.ThrowIfNullOrWhiteSpace( securityCheckId );
 
         var req = new HttpRequestMessage( HttpMethod.Get, $"/security-checks/{Uri.EscapeDataString( securityCheckId )}" );
 
