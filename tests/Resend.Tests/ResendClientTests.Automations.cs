@@ -60,6 +60,13 @@ public partial class ResendClientTests
         Assert.Equal( id, resp.Content.Id );
         Assert.Equal( "Welcome series", resp.Content.Name );
         Assert.Equal( "trigger", resp.Content.Steps[ 0 ].Type );
+
+        var skip = resp.Content.Steps[ 1 ];
+        Assert.Equal( AutomationSkipRepeatsConfig.StepType, skip.Type );
+
+        var config = AutomationSkipRepeatsConfig.FromJsonElement( skip.Config );
+        Assert.Equal( AutomationSkipRepeatsMode.For, config.Skip );
+        Assert.Equal( "30 days", config.Duration );
     }
 
 

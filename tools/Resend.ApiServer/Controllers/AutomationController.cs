@@ -58,6 +58,7 @@ public class AutomationController : ControllerBase
 
         var stepA = Guid.Parse( "a1b2c3d4-e5f6-7890-abcd-ef1234567890" );
         var stepB = Guid.Parse( "b2c3d4e5-f6a7-8901-bcde-f12345678901" );
+        var stepC = Guid.Parse( "c3d4e5f6-a7b8-9012-cdef-123456789012" );
 
         return new Automation()
         {
@@ -77,6 +78,12 @@ public class AutomationController : ControllerBase
                 },
                 new AutomationStep()
                 {
+                    Key = stepC.ToString(),
+                    Type = "skip_repeats",
+                    Config = JsonDocument.Parse( "{\"skip\":\"for\",\"duration\":\"30 days\"}" ).RootElement,
+                },
+                new AutomationStep()
+                {
                     Key = stepB.ToString(),
                     Type = "send_email",
                     Config = JsonDocument.Parse( "{\"template_id\":\"tpl_xxxxxxxxx\",\"subject\":\"Welcome!\",\"from\":\"Acme <hello@example.com>\"}" ).RootElement,
@@ -87,6 +94,12 @@ public class AutomationController : ControllerBase
                 new AutomationEdge()
                 {
                     From = stepA.ToString(),
+                    To = stepC.ToString(),
+                    EdgeType = "default",
+                },
+                new AutomationEdge()
+                {
+                    From = stepC.ToString(),
                     To = stepB.ToString(),
                     EdgeType = "default",
                 },
