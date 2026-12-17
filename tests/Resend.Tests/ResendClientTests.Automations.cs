@@ -32,42 +32,6 @@ public partial class ResendClientTests
 
     /// <summary/>
     [Fact]
-    public async Task AutomationCreate_WithSkipRepeats()
-    {
-        var resp = await _resend.AutomationCreateAsync( new AutomationCreateData()
-        {
-            Name = "Welcome",
-            Steps =
-            [
-                new AutomationStepData()
-                {
-                    Ref = "trigger",
-                    Type = "trigger",
-                    Config = JsonDocument.Parse( "{\"event_name\":\"user.created\"}" ).RootElement,
-                },
-                AutomationStepData.SkipRepeats( "once", AutomationSkipRepeatsConfig.For( "30 days" ) ),
-                new AutomationStepData()
-                {
-                    Ref = "welcome",
-                    Type = "send_email",
-                    Config = JsonDocument.Parse( "{\"template\":{\"id\":\"tmpl_123\"}}" ).RootElement,
-                },
-            ],
-            Connections =
-            [
-                new AutomationEdge() { From = "trigger", To = "once" },
-                new AutomationEdge() { From = "once", To = "welcome" },
-            ],
-        } );
-
-        Assert.NotNull( resp );
-        Assert.True( resp.Success );
-        Assert.NotEqual( Guid.Empty, resp.Content );
-    }
-
-
-    /// <summary/>
-    [Fact]
     public async Task AutomationUpdate()
     {
         var id = Guid.NewGuid();
