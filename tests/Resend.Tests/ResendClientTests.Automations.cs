@@ -32,6 +32,44 @@ public partial class ResendClientTests
 
     /// <summary/>
     [Fact]
+    public async Task AutomationCreate_WithTopicUpdate()
+    {
+        var topicId = Guid.Parse( "b6d24b8e-af0b-4c3c-be0c-359bbd97381e" );
+
+        var resp = await _resend.AutomationCreateAsync( new AutomationCreateData()
+        {
+            Name = "Welcome",
+            Steps =
+            [
+                new AutomationStepData()
+                {
+                    Ref = "trigger",
+                    Type = "trigger",
+                    Config = JsonDocument.Parse( "{\"event_name\":\"user.created\"}" ).RootElement,
+                },
+                AutomationStepData.TopicUpdate( "topics", AutomationTopicUpdateConfig.Create( topicId, SubscriptionType.OptIn ) ),
+                new AutomationStepData()
+                {
+                    Ref = "welcome",
+                    Type = "send_email",
+                    Config = JsonDocument.Parse( "{\"template\":{\"id\":\"tmpl_123\"}}" ).RootElement,
+                },
+            ],
+            Connections =
+            [
+                new AutomationEdge() { From = "trigger", To = "topics" },
+                new AutomationEdge() { From = "topics", To = "welcome" },
+            ],
+        } );
+
+        Assert.NotNull( resp );
+        Assert.True( resp.Success );
+        Assert.NotEqual( Guid.Empty, resp.Content );
+    }
+
+
+    /// <summary/>
+    [Fact]
     public async Task AutomationUpdate()
     {
         var id = Guid.NewGuid();
@@ -60,6 +98,13 @@ public partial class ResendClientTests
         Assert.Equal( id, resp.Content.Id );
         Assert.Equal( "Welcome series", resp.Content.Name );
         Assert.Equal( "trigger", resp.Content.Steps[ 0 ].Type );
+
+        var topicUpdate = resp.Content.Steps[ 1 ];
+        Assert.Equal( AutomationTopicUpdateConfig.StepType, topicUpdate.Type );
+
+        var config = AutomationTopicUpdateConfig.FromJsonElement( topicUpdate.Config );
+        Assert.Equal( Guid.Parse( "b6d24b8e-af0b-4c3c-be0c-359bbd97381e" ), config.TopicId );
+        Assert.Equal( SubscriptionType.OptIn, config.Subscription );
     }
 
 
