@@ -53,4 +53,11 @@ public enum DomainStatus
     /// </summary>
     [JsonStringValue( "partially_failed" )]
     PartiallyFailed,
+
+    /// <summary>
+    /// Domain was previously verified, but Resend is temporarily unable to
+    /// detect the necessary DNS records. Resend will keep rechecking for 72h.
+    /// </summary>
+    [JsonStringValue( "temporary_failure" )]
+    TemporaryFailure,
 }
