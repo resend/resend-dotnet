@@ -1366,8 +1366,9 @@ public interface IResend
     /// <param name="cancellationToken">Cancellation token.</param>
     /// <returns>Recheck acknowledgement.</returns>
     /// <remarks>
-    /// Requires a full access API key. Returns a 429 when a recheck was requested or
-    /// finished in the last 15 seconds.
+    /// Requires a full access API key. If a recheck was requested or finished in the
+    /// last 15 seconds, no new run starts. Throws a 429 <see cref="ResendException"/> after
+    /// 10 rechecks in an hour or 50 in a day.
     /// </remarks>
     /// <see href="https://resend.com/docs/api-reference/security-checks/run-security-checks"/>
     Task<ResendResponse<SecurityCheckRecheckResult>> SecurityCheckRecheckAsync( CancellationToken cancellationToken = default );
