@@ -99,12 +99,19 @@ public partial class ResendClientTests
         Assert.Equal( "Welcome series", resp.Content.Name );
         Assert.Equal( "trigger", resp.Content.Steps[ 0 ].Type );
 
-        var topicUpdate = resp.Content.Steps[ 1 ];
+        var skip = resp.Content.Steps[ 1 ];
+        Assert.Equal( AutomationSkipRepeatsConfig.StepType, skip.Type );
+
+        var config = AutomationSkipRepeatsConfig.FromJsonElement( skip.Config );
+        Assert.Equal( AutomationSkipRepeatsMode.For, config.Skip );
+        Assert.Equal( "30 days", config.Duration );
+
+        var topicUpdate = resp.Content.Steps[ 2 ];
         Assert.Equal( AutomationTopicUpdateConfig.StepType, topicUpdate.Type );
 
-        var config = AutomationTopicUpdateConfig.FromJsonElement( topicUpdate.Config );
-        Assert.Equal( Guid.Parse( "b6d24b8e-af0b-4c3c-be0c-359bbd97381e" ), config.TopicId );
-        Assert.Equal( SubscriptionType.OptIn, config.Subscription );
+        var topicConfig = AutomationTopicUpdateConfig.FromJsonElement( topicUpdate.Config );
+        Assert.Equal( Guid.Parse( "b6d24b8e-af0b-4c3c-be0c-359bbd97381e" ), topicConfig.TopicId );
+        Assert.Equal( SubscriptionType.OptIn, topicConfig.Subscription );
     }
 
 

@@ -58,7 +58,8 @@ public class AutomationController : ControllerBase
 
         var stepA = Guid.Parse( "a1b2c3d4-e5f6-7890-abcd-ef1234567890" );
         var stepB = Guid.Parse( "b2c3d4e5-f6a7-8901-bcde-f12345678901" );
-        var stepC = Guid.Parse( "d4e5f6a7-b8c9-0123-def0-234567890123" );
+        var stepC = Guid.Parse( "c3d4e5f6-a7b8-9012-cdef-123456789012" );
+        var stepD = Guid.Parse( "d4e5f6a7-b8c9-0123-def0-234567890123" );
 
         return new Automation()
         {
@@ -79,6 +80,12 @@ public class AutomationController : ControllerBase
                 new AutomationStep()
                 {
                     Key = stepC.ToString(),
+                    Type = "skip_repeats",
+                    Config = JsonDocument.Parse( "{\"skip\":\"for\",\"duration\":\"30 days\"}" ).RootElement,
+                },
+                new AutomationStep()
+                {
+                    Key = stepD.ToString(),
                     Type = "topic_update",
                     Config = JsonDocument.Parse( "{\"topic_id\":\"b6d24b8e-af0b-4c3c-be0c-359bbd97381e\",\"subscription\":\"opt_in\"}" ).RootElement,
                 },
@@ -100,6 +107,12 @@ public class AutomationController : ControllerBase
                 new AutomationEdge()
                 {
                     From = stepC.ToString(),
+                    To = stepD.ToString(),
+                    EdgeType = "default",
+                },
+                new AutomationEdge()
+                {
+                    From = stepD.ToString(),
                     To = stepB.ToString(),
                     EdgeType = "default",
                 },
