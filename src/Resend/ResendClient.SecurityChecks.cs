@@ -25,6 +25,17 @@ public partial class ResendClient
 
 
     /// <inheritdoc />
+    public Task<ResendResponse<List<SecurityCheckFinding>>> SecurityCheckFindingListAsync( string securityCheckId, CancellationToken cancellationToken = default )
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace( securityCheckId );
+
+        var req = new HttpRequestMessage( HttpMethod.Get, $"/security-checks/{Uri.EscapeDataString( securityCheckId )}/findings" );
+
+        return Execute<ListOf<SecurityCheckFinding>, List<SecurityCheckFinding>>( req, ( x ) => x.Data, cancellationToken );
+    }
+
+
+    /// <inheritdoc />
     public Task<ResendResponse<SecurityCheckRecheckResult>> SecurityCheckRecheckAsync( CancellationToken cancellationToken = default )
     {
         var req = new HttpRequestMessage( HttpMethod.Post, "/security-checks/recheck" );

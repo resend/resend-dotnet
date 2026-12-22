@@ -1361,6 +1361,25 @@ public interface IResend
     Task<ResendResponse<SecurityCheck>> SecurityCheckRetrieveAsync( string securityCheckId, CancellationToken cancellationToken = default );
 
     /// <summary>
+    /// Retrieves the API keys, apps, or client versions that a security check flags.
+    /// </summary>
+    /// <param name="securityCheckId">Security check identifier. See <see cref="SecurityCheckId"/>.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>
+    /// Up to 250 findings. <see cref="SecurityCheck.FindingCount"/> on the check is the full number.
+    /// </returns>
+    /// <remarks>
+    /// Requires a full access API key. The list is always empty for <c>team.*</c> checks.
+    /// Throws a 403 <see cref="ResendException"/> for <c>members.*</c> checks: view those
+    /// findings in the dashboard, at <see cref="SecurityCheck.DashboardUrl"/>.
+    /// </remarks>
+    /// <exception cref="ArgumentException">
+    /// Thrown when <paramref name="securityCheckId"/> is null, empty or whitespace.
+    /// </exception>
+    /// <see href="https://resend.com/docs/api-reference/security-checks/list-security-check-findings"/>
+    Task<ResendResponse<List<SecurityCheckFinding>>> SecurityCheckFindingListAsync( string securityCheckId, CancellationToken cancellationToken = default );
+
+    /// <summary>
     /// Requests a new run of every security check.
     /// </summary>
     /// <param name="cancellationToken">Cancellation token.</param>

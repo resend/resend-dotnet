@@ -36,8 +36,8 @@ public class SecurityCheck
     /// <summary>
     /// Name of the check.
     /// </summary>
-    [JsonPropertyName( "title" )]
-    public string Title { get; set; } = default!;
+    [JsonPropertyName( "name" )]
+    public string Name { get; set; } = default!;
 
     /// <summary>
     /// What the latest run found.
@@ -60,9 +60,9 @@ public class SecurityCheck
     /// <summary>
     /// Moment of the latest run, or null when the check has not run yet.
     /// </summary>
-    [JsonPropertyName( "evaluated_at" )]
+    [JsonPropertyName( "updated_at" )]
     [JsonConverter( typeof( JsonUtcDateTimeConverter ) )]
-    public DateTime? MomentEvaluated { get; set; }
+    public DateTime? MomentUpdated { get; set; }
 
     /// <summary>
     /// Moment the status last changed, or null when the check has not run yet.
@@ -72,22 +72,18 @@ public class SecurityCheck
     public DateTime? MomentStatusChanged { get; set; }
 
     /// <summary>
-    /// Total number of findings, which can be larger than <see cref="Findings"/>.
+    /// How many API keys, apps, client versions, or members the check flags. List the
+    /// check's findings with <see cref="IResend.SecurityCheckFindingListAsync"/> to see them.
     /// </summary>
     [JsonPropertyName( "finding_count" )]
     public int FindingCount { get; set; }
-
-    /// <summary>
-    /// Things that make the check fail.
-    /// </summary>
-    [JsonPropertyName( "findings" )]
-    public List<SecurityCheckFinding> Findings { get; set; } = default!;
 }
 
 
 /// <summary>
-/// One thing that makes a security check fail.
+/// An API key, app, or client version that a security check flags.
 /// </summary>
+/// <see href="https://resend.com/docs/api-reference/security-checks/list-security-check-findings" />
 public class SecurityCheckFinding
 {
     /// <summary>
@@ -110,7 +106,7 @@ public class SecurityCheckFinding
     public string Name { get; set; } = default!;
 
     /// <summary>
-    /// Latest release of the SDK. Only on <c>sdk_version</c> findings.
+    /// Latest release of the SDK. Only on <c>sdk_version</c> findings, where it can be null.
     /// </summary>
     [JsonPropertyName( "latest_version" )]
     [JsonIgnore( Condition = JsonIgnoreCondition.WhenWritingNull )]
@@ -118,7 +114,7 @@ public class SecurityCheckFinding
 
     /// <summary>
     /// Up to 10 API keys that sent requests with the SDK version. Only on
-    /// <c>sdk_version</c> findings.
+    /// <c>sdk_version</c> findings, where it can be null.
     /// </summary>
     [JsonPropertyName( "api_key_names" )]
     [JsonIgnore( Condition = JsonIgnoreCondition.WhenWritingNull )]
@@ -126,7 +122,7 @@ public class SecurityCheckFinding
 
     /// <summary>
     /// Number of API keys, apps and Vercel OIDC identities that sent requests with the
-    /// SDK version. Only on <c>sdk_version</c> findings.
+    /// SDK version. Only on <c>sdk_version</c> findings, where it can be null.
     /// </summary>
     [JsonPropertyName( "caller_count" )]
     [JsonIgnore( Condition = JsonIgnoreCondition.WhenWritingNull )]
