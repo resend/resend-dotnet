@@ -1336,6 +1336,64 @@ public interface IResend
 
     #endregion
 
+    #region Security checks
+
+    /// <summary>
+    /// Lists every security check, with the result of its latest run.
+    /// </summary>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>List of security checks.</returns>
+    /// <remarks>Requires a full access API key.</remarks>
+    /// <see href="https://resend.com/docs/api-reference/security-checks/list-security-checks"/>
+    Task<ResendResponse<List<SecurityCheck>>> SecurityCheckListAsync( CancellationToken cancellationToken = default );
+
+    /// <summary>
+    /// Retrieves one security check, with the result of its latest run.
+    /// </summary>
+    /// <param name="securityCheckId">Security check identifier. See <see cref="SecurityCheckId"/>.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>Security check.</returns>
+    /// <remarks>Requires a full access API key.</remarks>
+    /// <exception cref="ArgumentException">
+    /// Thrown when <paramref name="securityCheckId"/> is null, empty or whitespace.
+    /// </exception>
+    /// <see href="https://resend.com/docs/api-reference/security-checks/retrieve-security-check"/>
+    Task<ResendResponse<SecurityCheck>> SecurityCheckRetrieveAsync( string securityCheckId, CancellationToken cancellationToken = default );
+
+    /// <summary>
+    /// Retrieves the API keys, apps, or client versions that a security check flags.
+    /// </summary>
+    /// <param name="securityCheckId">Security check identifier. See <see cref="SecurityCheckId"/>.</param>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>
+    /// Up to 250 findings. <see cref="SecurityCheck.FindingCount"/> on the check is the full number.
+    /// </returns>
+    /// <remarks>
+    /// Requires a full access API key. The list is always empty for <c>team.*</c> checks.
+    /// Throws a 403 <see cref="ResendException"/> for <c>members.*</c> checks: view those
+    /// findings in the dashboard, at <see cref="SecurityCheck.DashboardUrl"/>.
+    /// </remarks>
+    /// <exception cref="ArgumentException">
+    /// Thrown when <paramref name="securityCheckId"/> is null, empty or whitespace.
+    /// </exception>
+    /// <see href="https://resend.com/docs/api-reference/security-checks/list-security-check-findings"/>
+    Task<ResendResponse<List<SecurityCheckFinding>>> SecurityCheckFindingListAsync( string securityCheckId, CancellationToken cancellationToken = default );
+
+    /// <summary>
+    /// Requests a new run of every security check.
+    /// </summary>
+    /// <param name="cancellationToken">Cancellation token.</param>
+    /// <returns>Recheck acknowledgement.</returns>
+    /// <remarks>
+    /// Requires a full access API key. If a recheck was requested or finished in the
+    /// last 15 seconds, no new run starts. Throws a 429 <see cref="ResendException"/> after
+    /// 10 rechecks in an hour or 50 in a day.
+    /// </remarks>
+    /// <see href="https://resend.com/docs/api-reference/security-checks/run-security-checks"/>
+    Task<ResendResponse<SecurityCheckRecheckResult>> SecurityCheckRecheckAsync( CancellationToken cancellationToken = default );
+
+    #endregion
+
     #region Suppressions
 
     /// <summary>
