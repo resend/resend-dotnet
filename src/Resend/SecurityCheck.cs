@@ -74,6 +74,7 @@ public class SecurityCheck
     /// <summary>
     /// How many API keys, apps, client versions, or members the check flags. List the
     /// check's findings with <see cref="IResend.SecurityCheckFindingListAsync"/> to see them.
+    /// Members are only listed in the dashboard.
     /// </summary>
     [JsonPropertyName( "finding_count" )]
     public int FindingCount { get; set; }
