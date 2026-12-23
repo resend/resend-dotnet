@@ -7,10 +7,8 @@ using WorkerService;
  */
 var builder = Host.CreateApplicationBuilder( args );
 
-builder.Services.AddResend( o =>
-{
-    o.ApiToken = Environment.GetEnvironmentVariable( "RESEND_APITOKEN" )!;
-} );
+var apiKey = Environment.GetEnvironmentVariable( "RESEND_API_KEY" );
+builder.Services.AddResend( apiKey );
 
 builder.Services.Configure<EmailWorkerOptions>( builder.Configuration.GetSection( "EmailWorker" ) );
 builder.Services.AddHostedService<EmailWorker>();

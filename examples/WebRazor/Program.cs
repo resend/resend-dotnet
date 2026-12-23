@@ -13,13 +13,8 @@ namespace WebRazor
 
             builder.Services.AddRazorPages();
 
-            builder.Services.AddOptions();
-            builder.Services.Configure<ResendClientOptions>( o =>
-            {
-                o.ApiToken = Environment.GetEnvironmentVariable( "RESEND_APITOKEN" )!;
-            } );
-            builder.Services.AddHttpClient<ResendClient>();
-            builder.Services.AddTransient<IResend, ResendClient>();
+            var apiKey = Environment.GetEnvironmentVariable( "RESEND_API_KEY" );
+            builder.Services.AddResend( apiKey );
 
 
             /*

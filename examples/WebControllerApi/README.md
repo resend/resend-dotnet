@@ -8,12 +8,7 @@ using controllers.
 How to run
 ---------------------------------------------------------------------
 
-1. Set the `RESEND_APITOKEN` environment variable to your Resend API.
+1. Set `RESEND_API_KEY` to your [Resend API key](https://resend.com/api-keys) in your environment.
 2. Edit the `From` and `To` in `Controllers/EmailController.cs` as necessary.
 3. Run the console app with `dotnet run`.
 4. Make a `GET` request to `http://localhost:5000/email/send`
-
-```bash
-> set RESEND_APITOKEN=re_8m9gwsVG_6n94KaJkJ42Yj6qSeVvLq9xF
-> dotnet run
-```

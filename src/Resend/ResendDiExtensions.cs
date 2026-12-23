@@ -21,9 +21,19 @@ public static class ResendDiExtensions
     /// The <see cref="IHttpClientBuilder" /> so that additional calls can
     /// be chained.
     /// </returns>
-    public static IHttpClientBuilder AddResend( this IServiceCollection services, string apiToken )
+    /// <exception cref="ArgumentNullException">
+    /// Thrown when the API key is null.
+    /// </exception>
+    /// <exception cref="ArgumentException">
+    /// Thrown when the API key is empty or whitespace.
+    /// </exception>
+    public static IHttpClientBuilder AddResend( this IServiceCollection services, string? apiToken )
     {
-        ArgumentNullException.ThrowIfNullOrEmpty( apiToken );
+        if ( apiToken == null )
+            throw new ArgumentNullException( nameof( apiToken ), ResendClient.MissingApiKeyMessage );
+
+        if ( string.IsNullOrWhiteSpace( apiToken ) )
+            throw new ArgumentException( ResendClient.MissingApiKeyMessage, nameof( apiToken ) );
 
         return services.AddResend( options =>
         {

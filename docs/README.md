@@ -64,14 +64,12 @@ handling, configure the `ResendClient` as follows:
 ```csharp
 using Resend;
 
-builder.Services.AddOptions();
-builder.Services.AddHttpClient<ResendClient>();
+var apiKey = Environment.GetEnvironmentVariable( "RESEND_API_KEY" );
+builder.Services.AddResend( apiKey );
 builder.Services.Configure<ResendClientOptions>( o =>
 {
-    o.ApiToken = Environment.GetEnvironmentVariable( "RESEND_APITOKEN" )!;
     o.ThrowExceptions = false;
 } );
-builder.Services.AddTransient<IResend, ResendClient>();
 ```
 
 When using the SDK with exceptions off, you are responsible for checking
