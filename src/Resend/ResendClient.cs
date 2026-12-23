@@ -944,7 +944,7 @@ public partial class ResendClient : IResend
         var apiToken = Environment.GetEnvironmentVariable( "RESEND_API_KEY" );
 
         if ( string.IsNullOrWhiteSpace( apiToken ) )
-            throw new InvalidOperationException( "Missing API key. Pass it to the constructor `ResendClient.Create(\"re_123\")` or set the RESEND_API_KEY environment variable." );
+            throw new InvalidOperationException( "Missing API key. Set the RESEND_API_KEY environment variable before calling ResendClient.Create()." );
 
         return Create( apiToken );
     }

@@ -68,7 +68,7 @@ builder.Services.AddOptions();
 builder.Services.AddHttpClient<ResendClient>();
 builder.Services.Configure<ResendClientOptions>( o =>
 {
-    o.ApiToken = Environment.GetEnvironmentVariable( "RESEND_APITOKEN" )!;
+    o.ApiToken = Environment.GetEnvironmentVariable( "RESEND_API_KEY" )!;
     o.ThrowExceptions = false;
 } );
 builder.Services.AddTransient<IResend, ResendClient>();

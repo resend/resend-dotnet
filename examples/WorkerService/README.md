@@ -11,15 +11,10 @@ No web server, no job framework: just the generic host and `IResend`.
 How to run
 ---------------------------------------------------------------------
 
-1. Set the `RESEND_APITOKEN` environment variable to your Resend API key.
+1. Set `RESEND_API_KEY` to your [Resend API key](https://resend.com/api-keys) in your environment.
 2. Edit the `From`, `To` and `Interval` in `appsettings.json` as necessary.
 3. Run the worker with `dotnet run`.
 4. Press `Ctrl+C` to stop it.
-
-```bash
-> export RESEND_APITOKEN=re_xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
-> dotnet run
-```
 
 
 Why a scope?

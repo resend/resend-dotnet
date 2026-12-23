@@ -49,15 +49,28 @@ The package targets .NET 8 and .NET 10. Apps on .NET 9 use the .NET 8 build.
 Getting started
 --------------------------------------------------------------------------
 
-In the startup of your application, configure the DI container as follows:
+[Create an API key](https://resend.com/api-keys) and set `RESEND_API_KEY` in your
+[server environment](https://resend.com/docs/create-an-api-key#use-the-api-key-in-your-code)
+before starting your app. Keep the key out of source code.
 
-```
+For scripts and console apps, `ResendClient.Create()` reads `RESEND_API_KEY` automatically:
+
+```csharp
 using Resend;
 
-builder.Services.AddResend( o => 
-{
-    o.ApiToken = Environment.GetEnvironmentVariable( "RESEND_APITOKEN" )!;
-} );
+// Reads RESEND_API_KEY from the environment
+IResend resend = ResendClient.Create();
+```
+
+For dependency injection, register `IResend` at startup:
+
+```csharp
+using Resend;
+
+var apiKey = Environment.GetEnvironmentVariable( "RESEND_API_KEY" )
+    ?? throw new InvalidOperationException( "Set RESEND_API_KEY." );
+
+builder.Services.AddResend( apiKey );
 ```
 
 

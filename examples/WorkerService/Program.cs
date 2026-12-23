@@ -9,7 +9,7 @@ var builder = Host.CreateApplicationBuilder( args );
 
 builder.Services.AddResend( o =>
 {
-    o.ApiToken = Environment.GetEnvironmentVariable( "RESEND_APITOKEN" )!;
+    o.ApiToken = Environment.GetEnvironmentVariable( "RESEND_API_KEY" )!;
 } );
 
 builder.Services.Configure<EmailWorkerOptions>( builder.Configuration.GetSection( "EmailWorker" ) );

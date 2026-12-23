@@ -5,11 +5,11 @@ using Resend;
 /*
  * 
  */
-var apiToken = Environment.GetEnvironmentVariable( "RESEND_APITOKEN" );
+var apiToken = Environment.GetEnvironmentVariable( "RESEND_API_KEY" );
 
-if ( apiToken == null )
+if ( string.IsNullOrWhiteSpace( apiToken ) )
 {
-    Console.Error.WriteLine( "err: Environnment variable RESEND_APITOKEN is not defined" );
+    Console.Error.WriteLine( "Set the RESEND_API_KEY environment variable before running this example." );
     return;
 }
 

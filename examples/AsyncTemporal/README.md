@@ -24,16 +24,11 @@ Metrics: http://localhost:63482/metrics
 How to run
 ---------------------------------------------------------------------
 
-1. Set the `RESEND_APITOKEN` environment variable to your Resend API.
+1. Set `RESEND_API_KEY` to your [Resend API key](https://resend.com/api-keys) in your environment.
 2. Edit the initial values of `From` and `To` in `Controllers/TestController.cs` as necessary.
 3. Run the web app with `dotnet run`.
 4. Open browser at `http://localhost:5004/test/` to create job
 5. Open browser at `http://localhost:8233` to view Temporal UI and view the workflow
-
-```bash
-> set RESEND_APITOKEN=re_8m9gwsVG_6n94KaJkJ42Yj6qSeVvLq9xF
-> dotnet run
-```
 
 
 In order to simulate errors, you can change the implementation of

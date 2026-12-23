@@ -56,5 +56,6 @@ public class ResendClientCreateTests
         var ex = Assert.Throws<InvalidOperationException>( () => ResendClient.Create() );
 
         Assert.Contains( "RESEND_API_KEY", ex.Message );
+        Assert.DoesNotContain( "re_", ex.Message );
     }
 }
