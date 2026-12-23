@@ -21,6 +21,8 @@ public partial class ResendClient : IResend
     /// </summary>
     private const string IdempotencyKey = "Idempotency-Key";
 
+    internal const string MissingApiKeyMessage = "Missing API key. Set the RESEND_API_KEY environment variable.";
+
 
     /// <summary>
     /// Initializes a new instance of ResendClient client.
@@ -38,10 +40,7 @@ public partial class ResendClient : IResend
          */
         var opt = options.Value;
 
-        var apiToken = opt.ApiToken;
-
-        if ( string.IsNullOrWhiteSpace( apiToken ) )
-            apiToken = Environment.GetEnvironmentVariable( "RESEND_API_KEY" );
+        var apiToken = ResolveApiToken( opt.ApiToken );
 
         httpClient.BaseAddress = new Uri( opt.ApiUrl );
         httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue( "Bearer", apiToken );
@@ -888,6 +887,14 @@ public partial class ResendClient : IResend
     }
 
 
+    private static string? ResolveApiToken( string? apiToken )
+    {
+        return string.IsNullOrWhiteSpace( apiToken )
+            ? Environment.GetEnvironmentVariable( "RESEND_API_KEY" )
+            : apiToken;
+    }
+
+
     /// <summary>
     /// Creates an instance of Resend client with the given client
     /// options.
@@ -911,15 +918,23 @@ public partial class ResendClient : IResend
     /// <summary>
     /// Creates an instance of Resend with the given API token.
     /// </summary>
-    /// <param name="apiToken">API token</param>
+    /// <param name="apiToken">API key. If missing or blank, uses RESEND_API_KEY.</param>
     /// <returns>Instance of Resend client.</returns>
     /// <remarks>
     /// Utility method for examples/one-off apps. For most use-cases it is
     /// preferable to use dependency injection to configure/inject `IResend`
     /// instances.
     /// </remarks>
-    public static IResend Create( string apiToken )
+    /// <exception cref="InvalidOperationException">
+    /// Thrown when neither the argument nor RESEND_API_KEY provides an API key.
+    /// </exception>
+    public static IResend Create( string? apiToken )
     {
+        apiToken = ResolveApiToken( apiToken );
+
+        if ( string.IsNullOrWhiteSpace( apiToken ) )
+            throw new InvalidOperationException( MissingApiKeyMessage );
+
         var opt = new ResendClientOptions();
         opt.ApiToken = apiToken;
 
@@ -941,11 +956,6 @@ public partial class ResendClient : IResend
     /// </exception>
     public static IResend Create()
     {
-        var apiToken = Environment.GetEnvironmentVariable( "RESEND_API_KEY" );
-
-        if ( string.IsNullOrWhiteSpace( apiToken ) )
-            throw new InvalidOperationException( "Missing API key. Set the RESEND_API_KEY environment variable before calling ResendClient.Create()." );
-
-        return Create( apiToken );
+        return Create( apiToken: null );
     }
 }

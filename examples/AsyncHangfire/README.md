@@ -15,15 +15,10 @@ How to run
 5. Open browser at `http://localhost:5003/test/` to create job
 
 
-In order to simulate errors, you can change the implementation of
-`IResend` to `ResendMockClient`. This implementation will always fail
-to send the email the first two times the job runs.
+To test retries, add this line after `builder.Services.AddResend( apiKey )`
+in `Program.cs`. The mock fails the first two send attempts.
 
-```
-// From
-builder.Services.AddTransient<IResend, ResendClient>();
-
-// To
+```csharp
 builder.Services.AddTransient<IResend, ResendMockClient>();
 ```
 

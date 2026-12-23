@@ -59,9 +59,6 @@ For scripts and console apps, read the key before creating the client:
 using Resend;
 
 var apiKey = Environment.GetEnvironmentVariable( "RESEND_API_KEY" );
-if ( string.IsNullOrWhiteSpace( apiKey ) )
-    throw new InvalidOperationException( "Set RESEND_API_KEY." );
-
 IResend resend = ResendClient.Create( apiKey );
 ```
 
@@ -71,9 +68,6 @@ For dependency injection, register `IResend` at startup:
 using Resend;
 
 var apiKey = Environment.GetEnvironmentVariable( "RESEND_API_KEY" );
-if ( string.IsNullOrWhiteSpace( apiKey ) )
-    throw new InvalidOperationException( "Set RESEND_API_KEY." );
-
 builder.Services.AddResend( apiKey );
 ```
 

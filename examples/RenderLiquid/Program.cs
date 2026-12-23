@@ -18,13 +18,8 @@ public class Program
         // Liquid
 
         // Resend
-        builder.Services.AddOptions();
-        builder.Services.Configure<ResendClientOptions>( o =>
-        {
-            o.ApiToken = Environment.GetEnvironmentVariable( "RESEND_API_KEY" )!;
-        } );
-        builder.Services.AddHttpClient<ResendClient>();
-        builder.Services.AddTransient<IResend, ResendClient>();
+        var apiKey = Environment.GetEnvironmentVariable( "RESEND_API_KEY" );
+        builder.Services.AddResend( apiKey );
 
 
         /*

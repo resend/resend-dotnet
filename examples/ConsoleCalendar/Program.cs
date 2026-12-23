@@ -1,28 +1,7 @@
-using Microsoft.Extensions.Options;
 using Resend;
 
-
-/*
- * 
- */
-var apiToken = Environment.GetEnvironmentVariable( "RESEND_API_KEY" );
-
-if ( string.IsNullOrWhiteSpace( apiToken ) )
-{
-    Console.Error.WriteLine( "Set the RESEND_API_KEY environment variable before running this example." );
-    return;
-}
-
-
-/*
- * 
- */
-var options = new ResendClientOptions()
-{
-    ApiToken = apiToken,
-};
-
-var resend = ResendClient.Create( options );
+var apiKey = Environment.GetEnvironmentVariable( "RESEND_API_KEY" );
+var resend = ResendClient.Create( apiKey );
 
 
 /*
