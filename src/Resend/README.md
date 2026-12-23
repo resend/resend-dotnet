@@ -53,13 +53,16 @@ Getting started
 [server environment](https://resend.com/docs/create-an-api-key#use-the-api-key-in-your-code)
 before starting your app. Keep the key out of source code.
 
-For scripts and console apps, `ResendClient.Create()` reads `RESEND_API_KEY` automatically:
+For scripts and console apps, read the key before creating the client:
 
 ```csharp
 using Resend;
 
-// Reads RESEND_API_KEY from the environment
-IResend resend = ResendClient.Create();
+var apiKey = Environment.GetEnvironmentVariable( "RESEND_API_KEY" );
+if ( string.IsNullOrWhiteSpace( apiKey ) )
+    throw new InvalidOperationException( "Set RESEND_API_KEY." );
+
+IResend resend = ResendClient.Create( apiKey );
 ```
 
 For dependency injection, register `IResend` at startup:
@@ -67,8 +70,9 @@ For dependency injection, register `IResend` at startup:
 ```csharp
 using Resend;
 
-var apiKey = Environment.GetEnvironmentVariable( "RESEND_API_KEY" )
-    ?? throw new InvalidOperationException( "Set RESEND_API_KEY." );
+var apiKey = Environment.GetEnvironmentVariable( "RESEND_API_KEY" );
+if ( string.IsNullOrWhiteSpace( apiKey ) )
+    throw new InvalidOperationException( "Set RESEND_API_KEY." );
 
 builder.Services.AddResend( apiKey );
 ```
