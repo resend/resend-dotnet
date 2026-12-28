@@ -1,28 +1,7 @@
-using Microsoft.Extensions.Options;
 using Resend;
 
-
-/*
- * 
- */
-var apiToken = Environment.GetEnvironmentVariable( "RESEND_APITOKEN" );
-
-if ( apiToken == null )
-{
-    Console.Error.WriteLine( "err: Environnment variable RESEND_APITOKEN is not defined" );
-    return;
-}
-
-
-/*
- * 
- */
-var options = new ResendClientOptions()
-{
-    ApiToken = apiToken,
-};
-
-var resend = ResendClient.Create( options );
+var apiKey = Environment.GetEnvironmentVariable( "RESEND_API_KEY" );
+var resend = ResendClient.Create( apiKey );
 
 
 /*

@@ -40,18 +40,26 @@ Send email with:
 Setup
 --------------------------------------------------------------------------
 
-First, you need to get an API key, which is available in the
-[Resend Dashboard](https://resend.com/).
+[Create an API key](https://resend.com/api-keys) and set `RESEND_API_KEY` in your
+[server environment](https://resend.com/docs/create-an-api-key#use-the-api-key-in-your-code)
+before starting your app. Keep the key out of source code.
 
-In the startup of your application, configure the DI container as follows:
+For scripts and console apps, read the key before creating the client:
 
 ```csharp
 using Resend;
 
-builder.Services.AddResend( o => 
-{
-    o.ApiToken = Environment.GetEnvironmentVariable( "RESEND_APITOKEN" )!;
-} );
+var apiKey = Environment.GetEnvironmentVariable( "RESEND_API_KEY" );
+IResend resend = ResendClient.Create( apiKey );
+```
+
+For dependency injection, register `IResend` at startup:
+
+```csharp
+using Resend;
+
+var apiKey = Environment.GetEnvironmentVariable( "RESEND_API_KEY" );
+builder.Services.AddResend( apiKey );
 ```
 
 You can then use the injected `IResend` instance to send emails.

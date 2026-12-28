@@ -8,16 +8,11 @@ as the rendering engine.
 How to run
 ---------------------------------------------------------------------
 
-1. Set the `RESEND_APITOKEN` environment variable to your Resend API.
+1. Set `RESEND_API_KEY` to your [Resend API key](https://resend.com/api-keys) in your environment.
 2. Edit the initial values of `From` and `To` in `Controllers/EmailController.cs` as necessary.
 3. Run the web app with `dotnet run`.
 4. Open browser at `http://localhost:5005/email/render` to render an email
 5. Open browser at `http://localhost:5005/email/send` to send rendered email
-
-```bash
-> set RESEND_APITOKEN=re_8m9gwsVG_6n94KaJkJ42Yj6qSeVvLq9xF
-> dotnet run
-```
 
 
 References
